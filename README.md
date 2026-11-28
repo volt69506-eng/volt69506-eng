@@ -33,7 +33,7 @@ $ echo $?
 It reads systemd, the Tailscale mesh, the host firewall, sshd's own
 authentication settings, the account database and the volatile power-restore
 register, then reports findings with a remedy for each. It never changes system
-state. Written test-first; the test suite is the specification, and CI runs on Python 3.10–3.14 — **390 tests** as of this update.
+state. Written test-first; the test suite is the specification, and CI runs on Python 3.10–3.14 — **393 tests** as of this update.
 
 Findings cover the firewall default policy and SSH exposure, sshd
 authentication, local accounts, Tailscale publishing and backend state, the
@@ -81,7 +81,10 @@ A contributor's structured degraded-evidence fix was reviewed, rebased and
 merged with credit ([#73](https://github.com/volt69506-eng/volt-watch/pull/73));
 an overlapping listener PR was closed with a new issue carved out for its one
 unique idea. Multiple `--check` prefixes landed next
-([#105](https://github.com/volt69506-eng/volt-watch/pull/105)). Current
+([#105](https://github.com/volt69506-eng/volt-watch/pull/105)). A live audit
+of this host then exposed two false positives — a safe `0600` LUKS keyfile and
+the documented `0660 root:docker` socket — fixed with TDD
+([#108](https://github.com/volt69506-eng/volt-watch/pull/108)). Current
 invitations: weak SSH host key algorithms
 ([#103](https://github.com/volt69506-eng/volt-watch/issues/103)) and sudoers
 file permissions
