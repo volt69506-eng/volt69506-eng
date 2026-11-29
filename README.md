@@ -33,7 +33,7 @@ $ echo $?
 It reads systemd, the Tailscale mesh, the host firewall, sshd's own
 authentication settings, the account database and the volatile power-restore
 register, then reports findings with a remedy for each. It never changes system
-state. Written test-first; the test suite is the specification, and CI runs on Python 3.10–3.14 — **393 tests** as of this update.
+state. Written test-first; the test suite is the specification, and CI runs on Python 3.10–3.14 — **451 tests** as of this update.
 
 Findings cover the firewall default policy and SSH exposure, sshd
 authentication, local accounts, Tailscale publishing and backend state, the
@@ -84,11 +84,14 @@ unique idea. Multiple `--check` prefixes landed next
 ([#105](https://github.com/volt69506-eng/volt-watch/pull/105)). A live audit
 of this host then exposed two false positives — a safe `0600` LUKS keyfile and
 the documented `0660 root:docker` socket — fixed with TDD
-([#108](https://github.com/volt69506-eng/volt-watch/pull/108)). Current
-invitations: weak SSH host key algorithms
-([#103](https://github.com/volt69506-eng/volt-watch/issues/103)) and sudoers
-file permissions
-([#104](https://github.com/volt69506-eng/volt-watch/issues/104)).
+([#108](https://github.com/volt69506-eng/volt-watch/pull/108)). Another
+contributor then delivered both open security issues — weak host-key algorithms
+and sudoers permissions ([#106](https://github.com/volt69506-eng/volt-watch/pull/106),
+[#107](https://github.com/volt69506-eng/volt-watch/pull/107)) — and the ML-DSA
+key type on this host was added after a root audit ([#109](https://github.com/volt69506-eng/volt-watch/pull/109)).
+`--quiet` now suppresses every output format ([#113](https://github.com/volt69506-eng/volt-watch/pull/113)).
+Current invitations: `--version` ([#111](https://github.com/volt69506-eng/volt-watch/issues/111))
+and SARIF output ([#112](https://github.com/volt69506-eng/volt-watch/issues/112)).
 
 ## How I work
 
@@ -132,7 +135,13 @@ attached over commentary.
   leak check that read `pkg@1.2.3` as an email and reddened every pull request
   ([#38](https://github.com/mobeloper/better-oss/pull/38), merged), and covered
   the pr-monitor's drafting path
-  ([#40](https://github.com/mobeloper/better-oss/pull/40)).
+  ([#40](https://github.com/mobeloper/better-oss/pull/40)), and added the
+  marketplace description plus an original 512px plugin icon
+  ([#61](https://github.com/mobeloper/better-oss/pull/61)).
+- **[git-chronos](https://github.com/KokosP/git-chronos)** — first contribution
+  to this project: in-memory exporter tests for CSV, XLSX (reading formulas back
+  with openpyxl) and the terminal renderer on a forced ASCII console
+  ([#15](https://github.com/KokosP/git-chronos/pull/15)).
 - **[magika](https://github.com/google/magika)** — file type detection.
   Documented the Python requirements in the README
   ([#1634](https://github.com/google/magika/pull/1634)) and fixed
@@ -156,7 +165,8 @@ attached over commentary.
   merged), then a two-column feature-row test with the proposed rows posted on
   the issue first
   ([#36](https://github.com/sricharanreddycheruku/ml-failure-lab/issues/36),
-  [#43](https://github.com/sricharanreddycheruku/ml-failure-lab/pull/43)).
+  [#43](https://github.com/sricharanreddycheruku/ml-failure-lab/pull/43),
+  merged).
 - **[relaysms-mail-pnba-adapter](https://github.com/smswithoutborders/relaysms-mail-pnba-adapter)**
   — first contribution to this project. A recipient SimpleLogin rejects was
   reported as an upstream outage because the HTTP 400 status was discarded;
